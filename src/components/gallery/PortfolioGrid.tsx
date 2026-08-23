@@ -263,10 +263,10 @@ export default function PortfolioGrid({
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 select-none"
                         style={{ WebkitUserSelect: 'none', userSelect: 'none' }}
                       />
-                      <div className="absolute inset-0 pointer-events-none flex flex-col items-center justify-center z-20 overflow-hidden opacity-[0.35]">
-                        <div className="flex flex-col items-center justify-center -rotate-12 scale-110">
-                          <span className="text-white font-display font-bold text-sm sm:text-base drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)] whitespace-nowrap select-none">المثالي للدعاية والإعلان</span>
-                          <span className="text-white/90 font-display font-medium text-[10px] sm:text-[11px] drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)] tracking-widest whitespace-nowrap mt-1 select-none" dir="ltr">almethaliadv.com</span>
+                      <div className="absolute inset-0 pointer-events-none flex flex-col items-center justify-center z-20 overflow-hidden opacity-[0.10]">
+                        <div className="flex flex-col items-center justify-center -rotate-12 scale-95 sm:scale-100">
+                          <span className="text-white font-display font-bold text-xs sm:text-sm drop-shadow-[0_1px_2px_rgba(0,0,0,0.5)] whitespace-nowrap select-none">المثالي للدعاية والإعلان</span>
+                          <span className="text-white/90 font-display font-medium text-[9px] sm:text-[10px] drop-shadow-[0_1px_2px_rgba(0,0,0,0.5)] tracking-wider whitespace-nowrap mt-0.5 select-none" dir="ltr">almethaliadv.com</span>
                         </div>
                       </div>
                       <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300 z-30 pointer-events-none" />

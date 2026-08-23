@@ -23,7 +23,11 @@ export default function ServiceGalleryStudio({
   isRtl,
   initialIndex = 0
 }: ServiceGalleryStudioProps) {
-  const [currentIndex, setCurrentIndex] = useState(initialIndex || 0);
+  const [currentIndex, setCurrentIndex] = useState(
+    typeof initialIndex === 'number' && initialIndex >= 0 && initialIndex < images.length
+      ? initialIndex
+      : 0
+  );
   const [direction, setDirection] = useState(0);
   const [loadedImages, setLoadedImages] = useState<Set<number>>(new Set());
   const [errorImages, setErrorImages] = useState<Set<number>>(new Set());
@@ -36,7 +40,11 @@ export default function ServiceGalleryStudio({
 
   useEffect(() => {
     if (isOpen) {
-      setCurrentIndex(0);
+      const validIndex =
+        typeof initialIndex === 'number' && initialIndex >= 0 && initialIndex < images.length
+          ? initialIndex
+          : 0;
+      setCurrentIndex(validIndex);
       setDirection(0);
       setHintVisible(true);
 
@@ -45,7 +53,8 @@ export default function ServiceGalleryStudio({
         (window as any).dataLayer.push({ 
           event: 'service_gallery_open',
           service: mainTitle,
-          sub_service: subTitle
+          sub_service: subTitle,
+          selected_index: validIndex
         });
       }
     } else {
@@ -59,7 +68,7 @@ export default function ServiceGalleryStudio({
       }
     }
 
-  }, [isOpen, mainTitle, subTitle]);
+  }, [isOpen, initialIndex, images.length, mainTitle, subTitle]);
 
   // Reduced motion
   useEffect(() => {
@@ -267,10 +276,10 @@ export default function ServiceGalleryStudio({
                     onContextMenu={(e) => e.preventDefault()}
                     style={{ WebkitUserSelect: 'none', userSelect: 'none' }}
                   />
-                  <div className="absolute inset-0 pointer-events-none flex flex-col items-center justify-center z-20 overflow-hidden opacity-[0.4]">
-                    <div className="flex flex-col items-center justify-center -rotate-[15deg] scale-150">
-                      <span className="text-white font-display font-bold text-2xl sm:text-3xl md:text-4xl drop-shadow-[0_4px_8px_rgba(0,0,0,0.9)] whitespace-nowrap select-none">المثالي للدعاية والإعلان</span>
-                      <span className="text-white/90 font-display font-medium text-sm sm:text-base md:text-lg drop-shadow-[0_4px_8px_rgba(0,0,0,0.9)] tracking-[0.2em] whitespace-nowrap mt-2 select-none" dir="ltr">almethaliadv.com</span>
+                  <div className="absolute inset-0 pointer-events-none flex flex-col items-center justify-center z-20 overflow-hidden opacity-[0.14]">
+                    <div className="flex flex-col items-center justify-center -rotate-[15deg] scale-100 sm:scale-110 md:scale-125">
+                      <span className="text-white font-display font-bold text-xl sm:text-2xl md:text-3xl drop-shadow-[0_2px_4px_rgba(0,0,0,0.6)] whitespace-nowrap select-none">المثالي للدعاية والإعلان</span>
+                      <span className="text-white/90 font-display font-medium text-xs sm:text-sm md:text-base drop-shadow-[0_2px_4px_rgba(0,0,0,0.6)] tracking-[0.15em] whitespace-nowrap mt-1.5 select-none" dir="ltr">almethaliadv.com</span>
                     </div>
                   </div>
                 </motion.div>
