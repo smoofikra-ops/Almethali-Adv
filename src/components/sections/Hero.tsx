@@ -121,7 +121,7 @@ function HeroBackgroundVideo() {
           className="w-full h-full object-cover"
           poster={images.heroSlides?.[0]?.src}
         >
-          <source src="https://res.cloudinary.com/e0zb5lw9/video/upload/v1786178072/hero-almethali-adv_buj5se.mp4" type="video/mp4" />
+          <source src="https://nmolabs-cdn.b-cdn.net/almithali-assets/02-website/02-hero/video-hero-01.mp4" type="video/mp4" />
         </video>
       </motion.div>
 
