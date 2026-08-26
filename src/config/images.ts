@@ -12,7 +12,7 @@ export const images = {
     logoFooterDark: "https://nmolabs-cdn.b-cdn.net/almithali-assets/01-brand/01-logos/w%20w%20n.png?utm_source=chatgpt.com",
     logoLight: "https://nmolabs-cdn.b-cdn.net/almithali-assets/01-brand/01-logos/d%20without%20n.png?utm_source=chatgpt.com",
     logoDark: "https://nmolabs-cdn.b-cdn.net/almithali-assets/01-brand/01-logos/w%20without%20n.png?utm_source=chatgpt.com",
-    favicon: ""
+    favicon: "https://nmolabs-cdn.b-cdn.net/almithali-assets/01-brand/01-logos/five-icon-almethali.png"
   },
 
   
