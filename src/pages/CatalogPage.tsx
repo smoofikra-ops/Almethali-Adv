@@ -1,16 +1,14 @@
 import React, { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { motion, AnimatePresence } from 'motion/react';
-import { Download, Eye, FileText, ArrowLeft, Phone, CheckCircle2, FileDown } from 'lucide-react';
+import { Download, Eye, FileText, ArrowLeft, Phone, CheckCircle2, FileDown, ExternalLink } from 'lucide-react';
 import { contactConfig } from '../config/contact';
+import { catalogConfig } from '../config/catalog';
 import { useLanguage } from '../context/LanguageContext';
 import { animationRegistry } from '../lib/animations';
 import { images } from '../config/images';
 
-// Centralized configuration for the Catalog
-export const catalogConfig = {
-  catalogPdfUrl: "", // Add official PDF URL here when available
-};
+export { catalogConfig };
 
 export default function CatalogPage() {
   const { language } = useLanguage();
@@ -69,7 +67,7 @@ export default function CatalogPage() {
   };
 
   const content = t[language];
-  const { catalogPdfUrl } = catalogConfig;
+  const { previewUrl, downloadUrl, viewUrl, filename } = catalogConfig;
 
   const handleDownload = () => {
     // Basic event tracking hook
@@ -77,12 +75,13 @@ export default function CatalogPage() {
       (window as any).dataLayer.push({ event: 'catalog_download' });
     }
     
-    if (catalogPdfUrl) {
-      // Force download via a hidden link
+    if (downloadUrl) {
+      // Direct download of the official catalog PDF
       const link = document.createElement('a');
-      link.href = catalogPdfUrl;
-      link.download = 'Al-Mithali-Catalog.pdf';
+      link.href = downloadUrl;
+      link.download = filename || 'Al-Mithali-Catalog.pdf';
       link.target = '_blank';
+      link.rel = 'noopener noreferrer';
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
@@ -289,7 +288,16 @@ export default function CatalogPage() {
                   <FileText className="w-5 h-5 text-accent" />
                   {content.title}
                 </h3>
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-2 sm:gap-3">
+                  <a
+                    href={viewUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hidden md:flex items-center gap-1.5 text-xs font-bold text-text-secondary hover:text-primary bg-surface hover:bg-surface-elevated px-3 py-2 rounded-lg border border-border transition-colors"
+                  >
+                    <ExternalLink className="w-3.5 h-3.5" />
+                    <span>{isRtl ? 'فتح في تبويب جديد' : 'Open in new tab'}</span>
+                  </a>
                   <button 
                     onClick={handleDownload}
                     className="hidden sm:flex items-center gap-2 text-sm font-bold text-primary bg-accent/10 hover:bg-accent/20 px-4 py-2 rounded-lg transition-colors"
@@ -310,11 +318,12 @@ export default function CatalogPage() {
               </div>
               
               <div className="flex-1 w-full bg-background/50 relative overflow-hidden">
-                {catalogPdfUrl ? (
+                {previewUrl ? (
                   <iframe 
-                    src={`${catalogPdfUrl}#toolbar=0`}
-                    className="w-full h-full border-0"
+                    src={previewUrl}
+                    className="w-full h-full border-0 bg-white"
                     title={content.title}
+                    allow="autoplay"
                   />
                 ) : (
                   <div className="absolute inset-0 flex flex-col items-center justify-center p-8 text-center bg-surface">
