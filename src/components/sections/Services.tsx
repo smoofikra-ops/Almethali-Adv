@@ -8,6 +8,7 @@ import { SectionComponentProps } from '../../types';
 import { animationRegistry } from '../../lib/animations';
 import { useLanguage } from '../../context/LanguageContext';
 import PortfolioGrid from '../gallery/PortfolioGrid';
+import { NATIONAL_DAY_96_ENABLED } from '../../campaigns/national-day-96/config';
 
 
 // Gallery Modal Component
@@ -286,6 +287,12 @@ export default function Services({ id, theme, className = '' }: SectionComponent
       )}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <motion.div variants={animationRegistry.fadeUp} className="text-center max-w-3xl mx-auto mb-16">
+          {NATIONAL_DAY_96_ENABLED && (
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-nd96-emerald-deep/60 border border-nd96-gold/40 text-xs font-bold text-nd96-gold-soft mb-4 shadow-sm backdrop-blur-sm">
+              <span className="w-2 h-2 rounded-full bg-nd96-mint animate-pulse" />
+              <span>{isRtl ? 'جاهزية متكاملة لفعاليات وتجهيزات اليوم الوطني 96' : 'Ready for National Day 96 Brand & Event Productions'}</span>
+            </div>
+          )}
           <h2 className={`text-3xl md:text-5xl font-display font-bold mb-6 drop-shadow-md leading-tight ${titleClass}`}>
             {t.services.title}
           </h2>

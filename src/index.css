@@ -32,12 +32,27 @@
   --color-focus-ring: var(--focus-ring);
   --color-overlay: var(--overlay);
   --color-shadow-color: var(--shadow-color);
+
+  /* Saudi National Day 96 Campaign Tokens */
+  --color-nd96-emerald: #006C35;
+  --color-nd96-emerald-deep: #014122;
+  --color-nd96-night: #0A2E1E;
+  --color-nd96-mint: #22C55E;
+  --color-nd96-gold: #D4AF37;
+  --color-nd96-gold-soft: #F6E0A4;
+  --color-campaign-surface: var(--campaign-surface);
+  --color-campaign-accent: var(--campaign-accent);
 }
 
 @layer base {
   :root, [data-theme="light"] {
     --announcement-height: 40px;
     --header-height: 80px;
+
+    /* Saudi National Day 96 Tokens */
+    --campaign-surface: rgba(0, 108, 53, 0.04);
+    --campaign-accent: #006C35;
+    --campaign-gold: #D4AF37;
 
     /* Semantic Tokens (Light) */
     --background: #FFFFFF;
@@ -67,6 +82,10 @@
   }
   
   [data-theme="dark"] {
+    --campaign-surface: rgba(0, 108, 53, 0.08);
+    --campaign-accent: #22C55E;
+    --campaign-gold: #E6CA65;
+
     --background: #141438;
     --background-alt: rgba(20, 20, 56, 0.95);
     --surface: #00506B;
