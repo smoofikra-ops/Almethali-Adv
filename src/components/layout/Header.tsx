@@ -4,8 +4,6 @@ import { Menu, X, ArrowLeft, Moon, Sun, Globe } from 'lucide-react';
 import { contactConfig } from '../../config/contact';
 import { images } from '../../config/images';
 import { useLanguage } from '../../context/LanguageContext';
-import { NATIONAL_DAY_96_ENABLED, nationalDay96Config } from '../../campaigns/national-day-96/config';
-import { NationalDay96Emblem } from '../../campaigns/national-day-96/NationalDayMotifs';
 
 export default function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -66,15 +64,6 @@ export default function Header() {
                  </div>
               )}
             </a>
-
-            {NATIONAL_DAY_96_ENABLED && (
-              <div className="hidden xl:flex items-center gap-1.5 px-3 py-1 rounded-full bg-nd96-emerald-deep/60 border border-nd96-gold/40 text-[11px] font-bold text-nd96-gold-soft shadow-sm select-none backdrop-blur-sm">
-                <NationalDay96Emblem className="w-4 h-4" />
-                <span>{isRtl ? 'اليوم الوطني 96' : 'National Day 96'}</span>
-                <span className="text-white/40">•</span>
-                <span className="text-white/90 text-[10px]">{isRtl ? 'عزّنا بطبعنا' : 'Our Pride'}</span>
-              </div>
-            )}
           </div>
 
           {/* Navigation (Mathematically Centered) */}
@@ -96,11 +85,7 @@ export default function Header() {
           <div className="flex items-center gap-2 justify-end">
             <a 
               href="#quote" 
-              className={`text-sm font-bold px-4 py-2 rounded-full transition-all shadow-sm hover:shadow-md flex items-center gap-2 ${
-                NATIONAL_DAY_96_ENABLED
-                  ? 'bg-nd96-emerald hover:bg-nd96-emerald-deep text-white border border-nd96-gold/40 shadow-[0_2px_14px_rgba(0,108,53,0.3)]'
-                  : 'bg-accent text-accent-foreground hover:bg-accent-deep'
-              }`}
+              className="text-sm font-bold px-4 py-2 rounded-full transition-all shadow-sm hover:shadow-md flex items-center gap-2 bg-accent text-accent-foreground hover:bg-accent-deep"
             >
               {language === 'ar' ? 'اطلب عرض سعر' : 'Request a Quote'}
               <ArrowLeft className={`w-4 h-4 ${!isRtl ? 'rotate-180' : ''}`} />

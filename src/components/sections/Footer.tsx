@@ -5,8 +5,6 @@ import { servicesConfig } from '../../config/services';
 import { useLanguage } from '../../context/LanguageContext';
 
 import { images } from '../../config/images';
-import { NATIONAL_DAY_96_ENABLED, nationalDay96Config } from '../../campaigns/national-day-96/config';
-import { NationalDay96Emblem } from '../../campaigns/national-day-96/NationalDayMotifs';
 
 const SocialIconWrapper = ({ children, href }: { children: React.ReactNode, href: string }) => (
   <a href={href} target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-brand-teal-deep/30 rounded-xl flex items-center justify-center hover:scale-110 transition-transform shadow-sm hover:shadow-md text-white hover:bg-brand-teal-deep/60 border border-brand-teal-deep/50">
@@ -212,12 +210,6 @@ export default function Footer() {
           <div className="border-t border-brand-teal-deep/50 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
             <div className="flex flex-col sm:flex-row items-center gap-3 text-center sm:text-start">
               <p className="text-sm text-white/50">{t.footer.rights} &copy; {new Date().getFullYear()} {isRtl ? contactConfig.tradeNameAr : contactConfig.tradeNameEn}.</p>
-              {NATIONAL_DAY_96_ENABLED && (
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-nd96-emerald-deep/60 border border-nd96-gold/30 text-[11px] font-bold text-nd96-gold-soft">
-                  <NationalDay96Emblem className="w-3.5 h-3.5" />
-                  <span>{isRtl ? 'اليوم الوطني السعودي 96 • عزّنا بطبعنا' : 'Saudi National Day 96 • Our Pride in Our Nature'}</span>
-                </div>
-              )}
             </div>
             
             <div className="flex gap-4 items-center">

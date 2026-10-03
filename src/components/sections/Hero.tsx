@@ -1,13 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion } from 'motion/react';
 import { images } from '../../config/images';
 import { contactConfig } from '../../config/contact';
 import { Phone, ArrowLeft, ShieldCheck, CheckCircle2, BookOpen } from 'lucide-react';
 import { SectionComponentProps } from '../../types';
 import { animationRegistry } from '../../lib/animations';
 import { useLanguage } from '../../context/LanguageContext';
-import { NATIONAL_DAY_96_ENABLED, nationalDay96Config } from '../../campaigns/national-day-96/config';
-import NationalDayHeroBadge from '../../campaigns/national-day-96/NationalDayHeroBadge';
 
 function TypewriterText({ words, isRtl }: { words: string[], isRtl: boolean }) {
   const [wordIndex, setWordIndex] = useState(0);
@@ -128,18 +126,8 @@ function HeroBackgroundVideo() {
       </motion.div>
 
       {/* Overlays - tuned to make video more visible but text readable */}
-      {NATIONAL_DAY_96_ENABLED ? (
-        <>
-          <div className="absolute inset-0 bg-gradient-to-tr from-corporate-navy/85 via-nd96-emerald-deep/45 to-nd96-night/60 pointer-events-none transition-colors duration-1000"></div>
-          <div className="absolute inset-0 bg-gradient-to-t from-corporate-navy/95 via-corporate-navy/35 to-transparent pointer-events-none transition-colors duration-1000"></div>
-          <div className="absolute -bottom-10 inset-x-0 h-40 bg-gradient-to-t from-corporate-navy to-transparent pointer-events-none"></div>
-        </>
-      ) : (
-        <>
-          <div className="absolute inset-0 bg-gradient-to-tr from-corporate-navy/60 to-brand-teal-deep/30 pointer-events-none transition-colors duration-1000"></div>
-          <div className="absolute inset-0 bg-gradient-to-t from-corporate-navy/90 via-corporate-navy/20 to-transparent pointer-events-none transition-colors duration-1000"></div>
-        </>
-      )}
+      <div className="absolute inset-0 bg-gradient-to-tr from-corporate-navy/60 to-brand-teal-deep/30 pointer-events-none transition-colors duration-1000"></div>
+      <div className="absolute inset-0 bg-gradient-to-t from-corporate-navy/90 via-corporate-navy/20 to-transparent pointer-events-none transition-colors duration-1000"></div>
     </div>
   );
 }
@@ -165,12 +153,6 @@ export default function Hero({ id, theme, className }: SectionComponentProps) {
           variants={containerVariants}
           className="text-center max-w-4xl mx-auto"
         >
-          {NATIONAL_DAY_96_ENABLED && (
-            <motion.div variants={itemVariants} className="flex justify-center">
-              <NationalDayHeroBadge isRtl={isRtl} />
-            </motion.div>
-          )}
-
           <motion.div variants={itemVariants} className="inline-flex items-center gap-2 bg-surface-elevated/20 backdrop-blur-md border border-border rounded-full px-5 py-2 mb-6 shadow-sm">
             <ShieldCheck className="w-4 h-4 text-accent" />
             <span className="text-sm font-bold text-text-primary">{t.hero.trustLabel}</span>
@@ -184,21 +166,14 @@ export default function Hero({ id, theme, className }: SectionComponentProps) {
             {t.hero.presence}
           </motion.h1>
           
-          {NATIONAL_DAY_96_ENABLED ? (
-            <motion.p 
-              variants={itemVariants} 
-              className="text-base sm:text-lg md:text-xl text-white/90 leading-relaxed mx-auto mb-8 max-w-3xl drop-shadow"
-            >
-              {isRtl ? nationalDay96Config.heroSubtitleAr : nationalDay96Config.heroSubtitleEn}
-            </motion.p>
-          ) : t.hero.desc ? (
+          {t.hero.desc && (
             <motion.p 
               variants={itemVariants} 
               className="text-lg md:text-2xl text-text-secondary leading-relaxed mx-auto mb-8 max-w-3xl drop-shadow"
             >
               {t.hero.desc}
             </motion.p>
-          ) : null}
+          )}
           
           {/* Trust Indicators */}
           <motion.div variants={itemVariants} className="flex flex-wrap sm:flex-nowrap justify-center items-center gap-2 mb-10 w-full max-w-5xl mx-auto relative px-2">
@@ -261,11 +236,7 @@ export default function Hero({ id, theme, className }: SectionComponentProps) {
           <motion.div variants={itemVariants} className="flex flex-col sm:flex-row flex-wrap justify-center items-center gap-4">
             <a 
               href="#quote" 
-              className={`w-full sm:w-auto px-8 py-4 rounded-xl font-bold text-base transition-all shadow-lg hover:shadow-xl hover:-translate-y-0.5 flex items-center justify-center gap-2 ${
-                NATIONAL_DAY_96_ENABLED
-                  ? 'bg-gradient-to-r from-nd96-emerald via-nd96-emerald-deep to-nd96-emerald text-white border border-nd96-gold/50 shadow-[0_4px_24px_rgba(0,108,53,0.35)] hover:shadow-[0_6px_32px_rgba(0,108,53,0.55)]'
-                  : 'bg-accent text-white hover:bg-accent-deep hover:text-white'
-              }`}
+              className="w-full sm:w-auto px-8 py-4 rounded-xl font-bold text-base transition-all shadow-lg hover:shadow-xl hover:-translate-y-0.5 flex items-center justify-center gap-2 bg-accent text-white hover:bg-accent-deep hover:text-white"
             >
               {t.hero.quoteBtn}
               <ArrowLeft className={`w-5 h-5 ${!isRtl ? 'rotate-180' : ''}`} />
