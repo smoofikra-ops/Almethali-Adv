@@ -66,10 +66,10 @@ export default function App() {
   return (
     <div className="text-text-primary min-h-screen font-sans transition-colors duration-300 flex flex-col">
       <Helmet>
-        <title>المثالي للدعاية والإعلان | لوحات، طباعة، معارض وفعاليات</title>
+        <title>المثالي للدعاية والإعلان بالرياض | لوحات وطباعة ومعارض</title>
         <meta 
           name="description" 
-          content="المثالي للدعاية والإعلان يقدم حلول اللوحات الإعلانية، الطباعة الرقمية، تجهيز المعارض والأكشاك، الفعاليات والمؤتمرات، الاستاندات والهدايا الدعائية باحترافية وجودة عالية." 
+          content="المثالي للدعاية والإعلان يقدم حلول اللوحات الإعلانية، الطباعة الرقمية، تجهيز المعارض والأكشاك، الفعاليات والمؤتمرات، الاستاندات والهدايا الدعائية باحترافية وجودة عالية في الرياض والمملكة." 
         />
         <link rel="canonical" href="https://almethaliadv.com/" />
       </Helmet>

@@ -1,3 +1,4 @@
+import SocialLinks from '../ui/SocialLinks';
 import { useState, useEffect } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { Menu, X, ArrowLeft, Moon, Sun, Globe } from 'lucide-react';
@@ -106,6 +107,7 @@ export default function Header() {
           <div className="flex-1 flex justify-start">
             <button 
               className="p-2 text-text-primary -ml-2 rtl:-mr-2 rtl:-ml-0"
+              aria-label={isRtl ? "القائمة" : "Menu"} aria-expanded={isMobileMenuOpen}
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             >
               {isMobileMenuOpen ? <X /> : <Menu />}
@@ -141,6 +143,7 @@ export default function Header() {
               {isRtl ? item.ar : item.en}
             </a>
           ))}
+          <div className="flex flex-wrap gap-2 px-4 text-text-primary"><SocialLinks /></div>
           <a onClick={() => setIsMobileMenuOpen(false)} href="#quote" className="block px-4 py-3 text-center mt-6 rounded-xl text-base font-bold bg-accent text-accent-foreground hover:bg-accent-deep">
             {language === 'ar' ? 'اطلب عرض سعر' : 'Request a Quote'}
           </a>

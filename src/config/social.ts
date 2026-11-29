@@ -1,8 +1,6 @@
 export const socialConfig = {
-  instagram: "https://instagram.com/almithali",
-  x: "https://x.com/almithali",
-  tiktok: "https://tiktok.com/@almithali",
-  linkedin: "https://linkedin.com/company/almithali",
-  snapchat: "https://snapchat.com/add/almithali",
-  facebook: "https://facebook.com/almithali"
+  "instagram": "https://www.instagram.com/al_methali.adv/",
+  "tiktok": "https://www.tiktok.com/@almethali1",
+  "threads": "https://www.threads.com/@al_methali.adv",
+  "x": "https://x.com/almethaliadv"
 };

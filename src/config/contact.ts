@@ -1,3 +1,4 @@
+import { socialConfig } from './social';
 export const contactConfig = {
   tradeNameAr: "المثالي للدعاية والإعلان",
   tradeNameEn: "Al-Mithali Advertising",
@@ -19,11 +20,5 @@ export const contactConfig = {
     en: "Hello Al-Mithali Advertising Team,\nI contacted you through your website and would like to learn more about your services."
   },
   email: "Info@almethaliadv.com",
-  socials: {
-    facebook: "#",
-    instagram: "#",
-    twitter: "#",
-    snapchat: "#",
-    tiktok: "#",
-  }
+  socials: { ...socialConfig, twitter: socialConfig.x }
 };
