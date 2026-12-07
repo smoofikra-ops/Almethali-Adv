@@ -5,9 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite --port=3000 --host=0.0.0.0",
-    "build": "vite build",
+    "build": "vite build && node scripts/seo-static-routes.mjs seo/routes.json dist",
     "preview": "vite preview",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "seo:extract": "node scripts/extract-routes.mjs --base http://localhost:4213 --site https://www.almethaliadv.com --paths / --out seo/routes.json && node seo/enrich.mjs",
+    "seo:audit": "node scripts/nmo-audit.mjs --dist dist --site https://www.almethaliadv.com"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

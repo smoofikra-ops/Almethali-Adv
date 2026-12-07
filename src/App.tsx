@@ -71,7 +71,7 @@ export default function App() {
           name="description" 
           content="المثالي للدعاية والإعلان يقدم حلول اللوحات الإعلانية، الطباعة الرقمية، تجهيز المعارض والأكشاك، الفعاليات والمؤتمرات، الاستاندات والهدايا الدعائية باحترافية وجودة عالية في الرياض والمملكة." 
         />
-        <link rel="canonical" href="https://almethaliadv.com/" />
+        <link rel="canonical" href="https://www.almethaliadv.com/" />
       </Helmet>
       
       <CinematicBackground />

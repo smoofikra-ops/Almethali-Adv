@@ -20,14 +20,14 @@
     <meta name="description" content="المثالي للدعاية والإعلان يقدم حلول اللوحات الإعلانية، الطباعة الرقمية، تجهيز المعارض والأكشاك، الفعاليات والمؤتمرات، الاستاندات والهدايا الدعائية باحترافية وجودة عالية في الرياض والمملكة." />
     <link rel="icon" type="image/png" href="https://nmolabs-cdn.b-cdn.net/almithali-assets/01-brand/01-logos/five-icon-almethali.png" />
     <link rel="apple-touch-icon" href="https://nmolabs-cdn.b-cdn.net/almithali-assets/01-brand/01-logos/five-icon-almethali.png" />
-    <link rel="canonical" href="https://almethaliadv.com/" />
+    <link rel="canonical" href="https://www.almethaliadv.com/" />
     
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="المثالي للدعاية والإعلان" />
     <meta property="og:title" content="المثالي للدعاية والإعلان بالرياض | لوحات وطباعة ومعارض" />
     <meta property="og:description" content="المثالي للدعاية والإعلان يقدم حلول اللوحات الإعلانية، الطباعة الرقمية، تجهيز المعارض والأكشاك، الفعاليات والمؤتمرات، الاستاندات والهدايا الدعائية باحترافية وجودة عالية في الرياض والمملكة." />
-    <meta property="og:url" content="https://almethaliadv.com/" />
+    <meta property="og:url" content="https://www.almethaliadv.com/" />
     <meta property="og:image" content="https://nmolabs-cdn.b-cdn.net/almithali-assets/01-brand/01-logos/d%20without%20n.png" />
     <meta property="og:locale" content="ar_SA" />
     
@@ -43,11 +43,11 @@
       "@context": "https://schema.org",
       "@graph": [
         {
-          "@type": "LocalBusiness",
-          "@id": "https://almethaliadv.com/#business",
+          "@type": ["LocalBusiness", "Organization"],
+          "@id": "https://www.almethaliadv.com/#business",
           "name": "المثالي للدعاية والإعلان",
           "alternateName": "Al-Mithali Advertising",
-          "url": "https://almethaliadv.com/",
+          "url": "https://www.almethaliadv.com/",
           "logo": "https://nmolabs-cdn.b-cdn.net/almithali-assets/01-brand/01-logos/d%20without%20n.png",
           "image": "https://nmolabs-cdn.b-cdn.net/almithali-assets/01-brand/01-logos/d%20without%20n.png",
           "description": "مؤسسة متخصصة في حلول اللوحات الإعلانية، الطباعة الرقمية، تجهيز المعارض والأكشاك، الفعاليات والمؤتمرات، الاستاندات والهدايا الدعائية في الرياض والمملكة العربية السعودية.",
@@ -60,18 +60,26 @@
             "postalCode": "12629",
             "addressCountry": "SA"
           },
-          "openingHoursSpecification": {
-            "@type": "OpeningHoursSpecification",
-            "dayOfWeek": [
-              "Sunday",
-              "Monday",
-              "Tuesday",
-              "Wednesday",
-              "Thursday"
-            ],
-            "opens": "09:00",
-            "closes": "18:00"
+          "areaServed": [
+            { "@type": "City", "name": "الرياض" },
+            { "@type": "Country", "name": "المملكة العربية السعودية" }
+          ],
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+966509020257",
+            "email": "Info@almethaliadv.com",
+            "contactType": "customer service",
+            "areaServed": "SA",
+            "availableLanguage": ["ar", "en"]
           },
+          "knowsAbout": [
+            "اللوحات الإعلانية",
+            "الفعاليات والمؤتمرات",
+            "المعارض والأكشاك",
+            "الطباعة الرقمية والتنفيذ",
+            "الاستاندات ووسائل العرض",
+            "الهدايا الدعائية"
+          ],
           "sameAs": [
   "https://www.instagram.com/al_methali.adv/",
   "https://www.tiktok.com/@almethali1",
@@ -81,12 +89,12 @@
         },
         {
           "@type": "WebSite",
-          "@id": "https://almethaliadv.com/#website",
-          "url": "https://almethaliadv.com/",
+          "@id": "https://www.almethaliadv.com/#website",
+          "url": "https://www.almethaliadv.com/",
           "name": "المثالي للدعاية والإعلان",
           "inLanguage": ["ar", "en"],
           "publisher": {
-            "@id": "https://almethaliadv.com/#business"
+            "@id": "https://www.almethaliadv.com/#business"
           }
         }
       ]

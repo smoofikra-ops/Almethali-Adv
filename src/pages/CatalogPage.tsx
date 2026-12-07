@@ -119,13 +119,13 @@ export default function CatalogPage() {
   return (
     <div className="min-h-screen bg-background pt-24 pb-16 md:pt-32 md:pb-24 overflow-hidden relative">
       <Helmet>
-        <title>{content.title} | {isRtl ? contactConfig.tradeNameAr : contactConfig.tradeNameEn}</title>
+        <title>{`${content.title} | ${isRtl ? contactConfig.tradeNameAr : contactConfig.tradeNameEn}`}</title>
         <meta name="description" content={content.subtitle} />
         <meta property="og:title" content={`${content.title} | ${isRtl ? contactConfig.tradeNameAr : contactConfig.tradeNameEn}`} />
         <meta property="og:description" content={content.subtitle} />
         <meta property="og:type" content="website" />
         <meta property="twitter:card" content="summary_large_image" />
-        <link rel="canonical" href="https://almethaliadv.com/" />
+        <link rel="canonical" href="https://www.almethaliadv.com/" />
       </Helmet>
 
       {/* Decorative Background Elements */}
