@@ -1,7 +1,7 @@
 /**
  * Official Al-Mithali Company Profile & Catalog Configuration
  */
-const fileId = "1N2U9w0MW4AZeGOt_CGqKeB8F6MeLyLcn";
+const fileId = "1HdReputia8BjuSFidZZJnbqe0k6qs6iD";
 
 export const catalogConfig = {
   fileId,
